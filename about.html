@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Layali & Thread</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Caslon+Display&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* About-specific styles */
+        .about-hero {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(135deg, #e0e5dd 0%, #eef1ec 50%, #f8f9f7 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(168, 181, 160, 0.10) 0%, transparent 70%);
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-section {
+            padding: 8rem 0;
+            background: var(--bg-primary);
+        }
+
+        .story-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .story-intro {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--warm-gold);
+        }
+
+        .story-content {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .story-content p {
+            margin-bottom: 2rem;
+        }
+
+        .quote-section {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .quote-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .quote-text::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--warm-gold);
+            position: absolute;
+            top: -2rem;
+            left: -3rem;
+            opacity: 0.3;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            color: var(--warm-gold);
+            letter-spacing: 2px;
+        }
+
+        .mission-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #d4d2e1 0%, #c4c9c3 100%);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .mission-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            border: 1px solid rgba(201, 166, 107, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--warm-gold);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .mission-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-card h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--warm-gold);
+        }
+
+        .mission-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .team-section {
+            padding: 8rem 0;
+            background: var(--bg-primary);
+        }
+
+        .values-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .value-item {
+            padding: 2.5rem;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--warm-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .value-item:hover {
+            transform: translateX(10px);
+            background: var(--bg-tertiary);
+        }
+
+        .value-item h4 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .value-item p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .story-intro {
+                font-size: 1.5rem;
+            }
+
+            .quote-text {
+                font-size: 1.8rem;
+            }
+
+            .quote-text::before {
+                font-size: 3rem;
+                left: -1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-layali">Layali</span>
+                    <span class="logo-and">&</span>
+                    <span class="logo-thread">Thread</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html" class="active">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="version-toggle" id="versionToggle" aria-label="Switch design version">
+                    <span class="version-label">Design</span>
+                    <span class="version-current">V1</span>
+                </button>
+                <span class="icon search-icon">🔍</span>
+                <span class="icon cart-icon">🛍️</span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">☀️</span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1 class="page-title">Our Story</h1>
+            <p class="page-subtitle">Where tradition weaves into modernity</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-container">
+                <p class="story-intro">
+                    Layali & Thread was born from a simple dream: to create modest fashion that speaks to the modern Muslimah's soul.
+                </p>
+
+                <div class="story-content">
+                    <p>
+                        In the heart of the UK, where cultures converge and identities flourish, we saw a need for fashion that truly understood the balance between contemporary style and traditional values. Layali & Thread emerged from those moonlit nights (Layali) of contemplation, where every thread was thoughtfully considered, every design intentionally crafted.
+                    </p>
+
+                    <p>
+                        We understand what it means to navigate between worlds—to honor your faith while embracing the dynamism of Western life. Our pieces are designed for the woman who wears her modesty with pride, who finds strength in her identity, and who refuses to compromise on either style or values.
+                    </p>
+
+                    <p>
+                        Each garment we create carries the weight of our commitment: to quality that lasts, to designs that empower, and to a vision of modest fashion that is neither apologetic nor derivative. We draw inspiration from the rich tapestry of Islamic art and architecture, from the elegant draping of traditional dress, and from the confident stride of the modern woman.
+                    </p>
+
+                    <p>
+                        Based in the UK and serving Muslimahs across the West, we've built more than a brand—we've cultivated a community. A space where modesty is celebrated, where elegance is accessible, and where every sister can find pieces that resonate with her unique story.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="quote-content">
+                <p class="quote-text">
+                    Fashion fades, but style—rooted in faith and carried with grace—is eternal.
+                </p>
+                <p class="quote-author">— The Layali & Thread Philosophy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Mission</h2>
+                <p class="section-subtitle">What drives us every day</p>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">🌙</div>
+                    <h3>Celebrate Identity</h3>
+                    <p>We create fashion that honors your Muslim identity while embracing contemporary aesthetics, proving that modesty and style are not mutually exclusive.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">✨</div>
+                    <h3>Empower Sisters</h3>
+                    <p>Every piece is designed to make you feel confident, beautiful, and true to yourself—empowering Muslimahs to navigate any space with grace.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">🤲</div>
+                    <h3>Build Community</h3>
+                    <p>Beyond clothing, we're fostering a supportive community of sisters who uplift, inspire, and celebrate each other's journeys.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Values</h2>
+                <p class="section-subtitle">The principles that guide everything we do</p>
+            </div>
+
+            <div class="values-list">
+                <div class="value-item">
+                    <h4>Faith-Centered Design</h4>
+                    <p>Every piece is created with Islamic values at its core, ensuring modesty without compromise.</p>
+                </div>
+
+                <div class="value-item">
+                    <h4>Ethical Production</h4>
+                    <p>We partner with suppliers who share our commitment to fair labor practices and sustainable materials.</p>
+                </div>
+
+                <div class="value-item">
+                    <h4>Quality Over Quantity</h4>
+                    <p>We believe in timeless pieces crafted to last, rejecting fast fashion in favor of enduring elegance.</p>
+                </div>
+
+                <div class="value-item">
+                    <h4>Inclusive Sizing</h4>
+                    <p>Every sister deserves beautiful options. We offer diverse sizes to celebrate all body types.</p>
+                </div>
+
+                <div class="value-item">
+                    <h4>Cultural Respect</h4>
+                    <p>We honor the diversity within the Muslim community, drawing inspiration from various cultures and traditions.</p>
+                </div>
+
+                <div class="value-item">
+                    <h4>Customer Connection</h4>
+                    <p>You're not just a customer—you're part of our family. Your feedback shapes our future collections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Layali & Thread</h4>
+                    <p>Bringing elegance and modesty together for the modern Muslimah in the West.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Layali & Thread. All rights reserved. | Based in the UK</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

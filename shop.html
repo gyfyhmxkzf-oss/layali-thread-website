@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Layali & Thread</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Caslon+Display&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Shop-specific styles */
+        .page-header {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(135deg, #e0e5dd 0%, #eef1ec 100%);
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        .shop-section {
+            padding: 5rem 0;
+            background: var(--bg-primary);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            color: var(--bg-primary);
+        }
+
+        .sort-dropdown {
+            padding: 0.8rem 1.5rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(196, 181, 160, 0.3);
+        }
+
+        .product-image {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #d8d4e0 0%, #c9bca8 100%);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--warm-gold);
+            color: var(--bg-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--warm-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--warm-gold);
+        }
+
+        .add-to-cart {
+            padding: 0.8rem 1.5rem;
+            background: var(--accent-dark);
+            border: none;
+            color: var(--bg-primary);
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .add-to-cart:hover {
+            background: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .filter-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-layali">Layali</span>
+                    <span class="logo-and">&</span>
+                    <span class="logo-thread">Thread</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="version-toggle" id="versionToggle" aria-label="Switch design version">
+                    <span class="version-label">Design</span>
+                    <span class="version-current">V1</span>
+                </button>
+                <span class="icon search-icon">🔍</span>
+                <span class="icon cart-icon">🛍️</span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">☀️</span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 class="page-title">Our Collection</h1>
+        <p class="page-subtitle">Discover pieces that celebrate your grace and faith</p>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="shop-section">
+        <div class="container">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-buttons">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Abayas</button>
+                    <button class="filter-btn">Hijabs</button>
+                    <button class="filter-btn">Modest Wear</button>
+                    <button class="filter-btn">Accessories</button>
+                </div>
+                <select class="sort-dropdown">
+                    <option>Sort By: Featured</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>Newest First</option>
+                </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-badge">New Arrival</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Evening Luxe</div>
+                        <h3 class="product-name">Midnight Bloom Abaya</h3>
+                        <p class="product-description">Elegant embroidered abaya with delicate floral details, perfect for special occasions.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£89.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #d4c8c4 0%, #b8afa0 100%);">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Everyday Grace</div>
+                        <h3 class="product-name">Classic Serenity Abaya</h3>
+                        <p class="product-description">Timeless design in premium fabric, comfortable for daily wear with understated elegance.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£64.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #c9bca8 0%, #8a7a6a 100%);">
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Heritage</div>
+                        <h3 class="product-name">Amara Embellished Set</h3>
+                        <p class="product-description">Traditional meets modern in this beautifully crafted two-piece with intricate detailing.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£119.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #d8d4e0 0%, #c9bca8 100%);">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Hijabs</div>
+                        <h3 class="product-name">Silk Reverie Hijab</h3>
+                        <p class="product-description">Luxurious silk hijab with subtle sheen, available in a curated palette of colors.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£24.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #e8dfd0 0%, #d4b896 100%);">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Evening Luxe</div>
+                        <h3 class="product-name">Twilight Elegance Kaftan</h3>
+                        <p class="product-description">Flowing kaftan with hand-stitched embellishments, ideal for evening gatherings.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£99.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f5f1e8 0%, #a8aa9e 100%);">
+                        <span class="product-badge">New Arrival</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Modest Wear</div>
+                        <h3 class="product-name">Grace Tunic Set</h3>
+                        <p class="product-description">Contemporary modest tunic paired with coordinated pants, perfect for versatile styling.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£74.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Layali & Thread</h4>
+                    <p>Bringing elegance and modesty together for the modern Muslimah in the West.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Layali & Thread. All rights reserved. | Based in the UK</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
